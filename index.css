@@ -1,0 +1,448 @@
+:root {
+    --primary-color: #f7a8b8;
+    --secondary-color: #ffccf9;
+    --accent-color: #ffd700;
+    --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-gradient);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-color);
+}
+
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+    /* 為 3D 傾斜準備 */
+    transition: opacity 1s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Overlay / Envelope */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-gradient);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1s cubic-bezier(0.7, 0, 0.3, 1), opacity 1s ease;
+}
+
+.overlay.removed {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.envelope-content {
+    text-align: center;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.seal {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+}
+
+.guide-text {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+#open-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#open-btn:hover {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.card-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    /* 支援 3D */
+    transition: transform 0.1s ease-out;
+    /* 讓傾斜更流暢 */
+}
+
+.interactive-name {
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.interactive-name:hover {
+    transform: scale(1.1);
+}
+
+.card-glass::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.greeting h1 {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, var(--primary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.name-container {
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.name-container:hover {
+    transform: scale(1.05);
+}
+
+.chinese-name {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+    opacity: 0.9;
+}
+
+.name-text {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    color: var(--secondary-color);
+    text-shadow: 0 0 20px rgba(255, 204, 249, 0.5);
+}
+
+.click-tip {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    margin-top: -10px;
+    letter-spacing: 1px;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* Photo Section */
+.photo-container {
+    margin: 20px auto;
+    width: 260px;
+    height: 340px;
+    position: relative;
+    z-index: 5;
+}
+
+.photo-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid var(--glass-border);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    animation: photoGlow 4s ease-in-out infinite;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.photo-frame:hover img {
+    transform: scale(1.1);
+}
+
+@keyframes photoGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        border-color: var(--glass-border);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(247, 168, 184, 0.5);
+        border-color: var(--primary-color);
+    }
+}
+
+/* Parents Wishes Area */
+.parents-wishes {
+    margin-top: 30px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.wish-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.wish-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.03) translateX(10px);
+    border-color: var(--secondary-color);
+}
+
+.role {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-right: 5px;
+}
+
+.text {
+    font-weight: 300;
+    font-size: 0.95rem;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--glass-border), transparent);
+    margin: 20px 0;
+}
+
+/* RWD Additions */
+@media (max-width: 600px) {
+    .photo-container {
+        width: 200px;
+        height: 260px;
+    }
+}
+
+.message p {
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    letter-spacing: 3px;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 1s forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.5s;
+}
+
+.delay-2 {
+    animation-delay: 1s;
+}
+
+.delay-3 {
+    animation-delay: 1.5s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Response / RWD */
+@media (max-width: 600px) {
+    .name-text {
+        font-size: 2.2rem;
+    }
+
+    .chinese-name {
+        font-size: 1.4rem;
+        letter-spacing: 3px;
+    }
+
+    .greeting h1 {
+        font-size: 1.3rem;
+        margin-bottom: 5px;
+    }
+
+    .card-glass {
+        padding: 20px 15px;
+        margin: 5px;
+    }
+
+    .photo-container {
+        width: 160px;
+        height: 210px;
+        margin: 10px auto;
+    }
+
+    .message p {
+        font-size: 0.95rem;
+        margin-bottom: 5px;
+        line-height: 1.5;
+    }
+
+    .parents-wishes {
+        margin-top: 15px;
+        gap: 8px;
+    }
+
+    .wish-item {
+        padding: 10px;
+    }
+
+    .text {
+        font-size: 0.85rem;
+    }
+
+    .footer {
+        margin-top: 15px;
+    }
+}
+
+@media (max-height: 750px) {
+    .container {
+        padding: 5px;
+    }
+
+    .photo-container {
+        width: 140px;
+        height: 180px;
+    }
+
+    .divider {
+        margin: 10px 0;
+    }
+
+    .name-container {
+        margin-bottom: 5px;
+    }
+
+    .parents-wishes {
+        margin-top: 10px;
+    }
+}

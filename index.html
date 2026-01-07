@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Hsinwei!</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="envelope-overlay" class="overlay">
+        <div class="envelope-content">
+            <div class="seal">✉️</div>
+            <p class="guide-text">有一封給欣葳的信...</p>
+            <button id="open-btn">點擊開啟驚喜</button>
+        </div>
+    </div>
+
+    <main class="container hidden" id="main-content">
+        <div class="card-glass" id="card">
+            <div class="card-content">
+                <header class="greeting">
+                    <h1 class="reveal-text">Happy 17th Birthday</h1>
+                    <div class="name-container interactive-name">
+                        <div class="chinese-name">林欣葳</div>
+                        <h2 class="name-text">Hsinwei Lin</h2>
+                    </div>
+                    <p class="click-tip fade-in">✨ 點擊姓名或下方賀詞有驚喜特效 ✨</p>
+                </header>
+
+                <div class="photo-container fade-in">
+                    <div class="photo-frame">
+                        <img src="hsinwei.png" alt="Hsinwei" id="hsinwei-photo">
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+                <section class="message">
+                    <p class="fade-in">今天是一個特別的日子</p>
+                    <p class="fade-in delay-1">祝妳生日快樂，永遠充滿驚喜與歡笑</p>
+                    <p class="fade-in delay-2">願妳的 17 歲綻放如詩，夢想成真</p>
+                </section>
+
+                <div class="parents-wishes">
+                    <div class="wish-item dad-wish fade-in delay-3" id="dad-btn">
+                        <span class="role">爸爸：</span>
+                        <span class="text">健康平安、賺大錢！</span>
+                    </div>
+                    <div class="wish-item mom-wish fade-in delay-3" id="mom-btn">
+                        <span class="role">媽媽：</span>
+                        <span class="text">十七貌美如花，輕鬆自在沒壓力！</span>
+                    </div>
+                </div>
+
+                <footer class="footer fade-in delay-3">
+                    <span class="date">2026.01.07</span>
+                </footer>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

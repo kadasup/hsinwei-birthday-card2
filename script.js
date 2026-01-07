@@ -228,3 +228,31 @@ window.addEventListener('mousemove', (e) => {
         }
     });
 });
+
+// Lightbox 相片放大功能
+const photo = document.getElementById('hsinwei-photo');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeLightbox = document.querySelector('.close-lightbox');
+
+photo.addEventListener('click', () => {
+    lightbox.style.display = "flex";
+    setTimeout(() => {
+        lightbox.classList.add('show');
+    }, 10);
+    lightboxImg.src = photo.src;
+});
+
+const hideLightbox = () => {
+    lightbox.classList.remove('show');
+    setTimeout(() => {
+        lightbox.style.display = "none";
+    }, 300);
+};
+
+closeLightbox.addEventListener('click', hideLightbox);
+lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+        hideLightbox();
+    }
+});
